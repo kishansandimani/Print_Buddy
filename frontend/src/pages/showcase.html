@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Showcase | PrintReady AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>@@INLINE css/page-showcase.css@@</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand">🐾 PrintReady AI</div>
+  <nav class="nav"><a href="index.html">Home</a><a href="studio.html">Studio</a><a href="dashboard.html">Dashboard</a></nav>
+  <button class="btn nopr" id="print-page" type="button">Save as PDF</button>
+</div></header>
+<main>
+  <div class="hero">
+    <span class="kicker">Project showcase · build v@@VERSION@@</span>
+    <h1>From STL file to <span>print-ready</span> in one workspace</h1>
+    <p>Everything on this page is calculated live: the build facts are counted from the real source code every time it is built, and the cost estimator uses your own uploaded models.</p>
+  </div>
+
+  <section id="build">
+    <div class="sec-h"><h2>Build facts</h2><small>counted from the source files on every build</small></div>
+    <div class="grid facts" id="facts"></div>
+    <div class="card" style="margin-top:14px"><b>Source code by language</b>
+      <div class="langbar" id="langbar"></div><div class="legend" id="legend"></div></div>
+  </section>
+
+  <section id="cost">
+    <div class="sec-h"><h2>Print cost estimator</h2><span id="src-badge"></span></div>
+    <div class="grid cost">
+      <div class="card">
+        <label for="mat">Material</label><select id="mat"></select>
+        <div class="two"><div><label for="price">Filament ₹ / kg</label><input id="price" type="number" min="0" step="10"></div>
+        <div><label for="kwh">Electricity ₹ / kWh</label><input id="kwh" type="number" min="0" step="0.5"></div></div>
+        <div class="two"><div><label for="watt">Printer power (W)</label><input id="watt" type="number" min="0" step="10"></div>
+        <div><label for="wear">Machine wear ₹ / hour</label><input id="wear" type="number" min="0" step="1"></div></div>
+        <div class="two"><div><label for="waste">Waste / failures %</label><input id="waste" type="number" min="0" max="100" step="1"></div>
+        <div><label for="markup">Profit markup %</label><input id="markup" type="number" min="0" max="500" step="5"></div></div>
+        <p class="note">Print time and filament grams come from the Studio's slicer estimate. Change any number and everything updates.</p>
+      </div>
+      <div class="card">
+        <div class="total"><div><div class="note" style="margin:0">Estimated total</div><b id="total">₹0</b></div><div class="note" id="per" style="text-align:right"></div></div>
+        <div class="stack" id="stack"></div>
+        <table class="rows" id="breakdown"></table>
+        <div class="sec-h" style="margin:18px 0 4px"><b>Cost per model</b></div>
+        <table class="rows" id="models"></table>
+        <button class="btn primary nopr" id="csv" type="button" style="margin-top:14px">Download cost sheet (CSV)</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="sec-h"><h2>Feature status</h2><small id="feat-count"></small></div>
+    <div class="tabs" id="tabs"></div>
+    <div class="grid feats" id="feats"></div>
+  </section>
+
+  <section id="journey">
+    <div class="sec-h"><h2>Build journey</h2></div>
+    <div class="card"><ol class="time" id="time"></ol></div>
+  </section>
+
+  <section id="stack-sec">
+    <div class="sec-h"><h2>Tech stack</h2><small>what the code really uses</small></div>
+    <div class="chips" id="chips"></div>
+  </section>
+  <footer id="foot"></footer>
+</main>
+<script>window.PR_BUILD=@@STATS@@;window.PR_VERSION=@@VERSION@@;</script>
+<script>@@INLINE js/showcase.js@@</script>
+<script>@@INLINE js/auth-ui.js@@</script>
+</body>
+</html>

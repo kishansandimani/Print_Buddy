@@ -1,0 +1,5 @@
+{
+  "files.exclude": { "**/__pycache__": true },
+  "search.exclude": { "frontend/*.html": true, "backend/data": true },
+  "python.analysis.extraPaths": ["backend"]
+}

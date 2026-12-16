@@ -1,0 +1,16 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Private runtime data: accounts (password hashes), printer API keys, uploaded models, AR link
+backend/data/
+*.db
+*.db-wal
+*.db-shm
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+.idea/
+backend/notify.json

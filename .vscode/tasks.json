@@ -1,0 +1,21 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run backend (start the app)",
+      "type": "shell",
+      "command": "python server.py",
+      "options": { "cwd": "${workspaceFolder}/backend" },
+      "problemMatcher": [],
+      "isBackground": true
+    },
+    {
+      "label": "Build frontend (after editing frontend/src)",
+      "type": "shell",
+      "command": "python build.py",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "problemMatcher": [],
+      "group": { "kind": "build", "isDefault": true }
+    }
+  ]
+}

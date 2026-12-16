@@ -1,0 +1,28 @@
+/* "My account" panel (opened from the photo + name chip in the top bar) */
+@keyframes acctIn{from{opacity:0;transform:translateY(-8px) scale(.96)}}
+@keyframes acctHalo{50%{box-shadow:0 0 0 7px rgba(236,72,153,.18),0 8px 24px rgba(124,58,237,.3)}}
+.acct-pop{position:fixed;z-index:90;width:320px;max-width:calc(100vw - 20px);background:#fff;border:1px solid #f3d3e8;border-radius:24px;box-shadow:0 20px 60px rgba(124,58,237,.25);font:13px/1.4 "Plus Jakarta Sans",system-ui,sans-serif;color:#3b2a5a;overflow:auto;max-height:calc(100vh - 20px)}
+.acct-pop[hidden]{display:none}.acct-pop.in{animation:acctIn .22s cubic-bezier(.2,.8,.3,1)}
+.acct-top{position:relative;text-align:center;padding:22px 16px 14px;background:linear-gradient(160deg,#ffe3f1,#efe4ff 60%,#e1f1ff)}
+.acct-photo{display:block;margin:0 auto;width:92px;height:92px;padding:0;border:3px solid #fff;border-radius:50%;overflow:hidden;cursor:zoom-in;background:#fff;box-shadow:0 8px 24px rgba(124,58,237,.3);animation:acctHalo 3.2s ease-in-out infinite}
+.acct-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.acct-photo:focus-visible,.acct-cam:focus-visible,.acct-edit:focus-visible,.acct-pop a:focus-visible,.acct-foot button:focus-visible{outline:2px solid #7c3aed;outline-offset:2px}
+.acct-cam{position:absolute;left:calc(50% + 22px);top:80px;width:32px;height:32px;border-radius:50%;border:2px solid #fff;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;font-size:14px;cursor:pointer;box-shadow:0 4px 10px rgba(124,58,237,.35);transition:transform .15s}.acct-cam:hover{transform:scale(1.12) rotate(-6deg)}
+.acct-name{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:12px;min-height:30px}.acct-nm{font:700 18px "Outfit","Plus Jakarta Sans",sans-serif;color:#2b1a4f}
+.acct-edit{border:0;background:transparent;cursor:pointer;font-size:14px;padding:3px 5px;border-radius:8px}.acct-edit:hover{background:rgba(255,255,255,.8)}
+.acct-input{width:170px;border:2px solid #cdb4ff;border-radius:12px;padding:5px 10px;font:700 15px "Plus Jakarta Sans",sans-serif;text-align:center;outline:none;color:#2b1a4f}
+.acct-user{color:#7a6a99;font-size:12px;min-height:17px}
+.acct-stats{display:flex;border-bottom:1px solid #f1e8fb}.acct-stats>div{flex:1;text-align:center;padding:10px 4px}.acct-stats>div+div{border-left:1px solid #f1e8fb}.acct-stats b{display:block;font:700 20px "Outfit",system-ui,sans-serif;color:#7c3aed}.acct-stats small{color:#8a7aa8;font-size:11px}
+.acct-links{display:flex;gap:6px;padding:12px 14px 4px}.acct-links a{flex:1;text-align:center;text-decoration:none;background:#f6efff;color:#5a00c6;border-radius:999px;padding:7px 4px;font-weight:700;font-size:12px;transition:background .15s,transform .15s}.acct-links a:hover{background:#ead9ff;transform:translateY(-1px)}
+.acct-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 14px}.acct-foot button{border:0;border-radius:999px;padding:8px 14px;font:700 12px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+.acct-reset{background:transparent;color:#8a7aa8;text-decoration:underline;padding:8px 2px!important}.acct-reset[hidden]{display:none}.acct-out{margin-left:auto;background:#fff;color:#5a00c6;border:1px solid #e8def8!important}.acct-out:hover{background:#f6efff}
+.acct-msg{margin:0;padding:0 14px;min-height:18px;color:#12805c;font-weight:700;font-size:12px;text-align:center}.acct-note{margin:0;padding:2px 14px 12px;color:#9a8cb8;font-size:11px;text-align:center}
+.acct-lb{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:rgba(43,26,79,.72);backdrop-filter:blur(6px);cursor:zoom-out;animation:acctIn .2s}
+.acct-lb img{width:min(80vmin,420px);height:min(80vmin,420px);object-fit:cover;border-radius:28px;border:6px solid #fff;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+.acct-lb button{position:absolute;top:18px;right:18px;width:38px;height:38px;border-radius:50%;border:0;background:#fff;color:#5a00c6;font-size:16px;cursor:pointer}
+.acct-sec{margin:2px 14px 0;border-top:1px solid #f1e8fb;padding-top:6px}.acct-sec summary{cursor:pointer;font-weight:700;font-size:12px;color:#7c3aed;padding:4px 0}
+.acct-pw{display:flex;flex-direction:column;gap:6px;margin:6px 0}.acct-pw label{display:flex;flex-direction:column;gap:2px;font-size:11px;font-weight:700;color:#6b5a8c}
+.acct-pw input{border:1px solid #e0d3fa;border-radius:10px;padding:6px 9px;font:13px "Plus Jakarta Sans",system-ui,sans-serif;outline:none}.acct-pw input:focus{border-color:#9c6bea;box-shadow:0 0 0 3px rgba(156,107,234,.18)}
+.acct-pwgo,.acct-all{border:0;border-radius:999px;padding:8px 14px;font:700 12px "Plus Jakarta Sans",sans-serif;cursor:pointer}.acct-pwgo{background:linear-gradient(90deg,#7c3aed,#ec4899);color:#fff}.acct-pwgo:disabled{opacity:.6}
+.acct-all{width:100%;background:#fff4f6;color:#a3314b;border:1px solid #f7c4d0;margin:2px 0 8px}.acct-all:hover{background:#ffe9ee}.acct-pw small{color:#9a8cb8;font-size:11px}
+@media(prefers-reduced-motion:reduce){.acct-pop.in,.acct-lb{animation:none}.acct-photo{animation:none}}

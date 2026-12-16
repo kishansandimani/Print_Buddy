@@ -1,0 +1,2 @@
+# PrintReady AI needs no third-party packages: Python 3.8+ standard library only.
+# Run:  python server.py

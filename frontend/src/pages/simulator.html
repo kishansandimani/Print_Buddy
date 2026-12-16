@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Printer Simulator | PrintReady AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>@@INLINE css/page-simulator.css@@</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand">🐾 PrintReady AI · Printer Simulator</div>
+  <nav class="nav"><a href="index.html">Home</a><a href="studio.html">Studio</a><a href="dashboard.html">Dashboard</a></nav>
+</div></header>
+<main class="stage">
+  <canvas id="view" aria-label="3D printer simulation"></canvas>
+
+  <section class="panel hud" aria-label="Print status">
+    <div class="row"><b id="h-name">Virtual printer</b><span class="chip" id="h-state">idle</span></div>
+    <div class="bar-bg"><i id="h-prog"></i></div>
+    <div class="grid2">
+      <span>Layer</span><b id="h-layer">-</b>
+      <span>Elapsed</span><b id="h-time">-</b>
+      <span>Remaining</span><b id="h-eta">-</b>
+      <span>Nozzle</span><b id="h-hot">-</b>
+      <span>Bed</span><b id="h-bed">-</b>
+      <span>Fan</span><b id="h-fan">-</b>
+      <span>Speed</span><b id="h-spd">-</b>
+      <span>Position</span><b id="h-pos">-</b>
+      <span>Printer link</span><b id="h-sync">-</b>
+      <span>Filament</span><b id="h-fil">-</b>
+    </div>
+    <div class="fps" id="h-fps"></div>
+  </section>
+
+  <section class="panel side" aria-label="Simulation setup">
+    <label for="profile">Printer model (key M)</label><select id="profile"></select>
+    <div class="small" id="model-note"></div>
+    <label for="source">G-code</label>
+    <select id="source"><option value="studio">Latest from the Studio</option><option value="demo">Demo print</option><option value="file">Load a G-code file…</option></select>
+    <input id="file" type="file" accept=".gcode,.gco,.nc,.txt" hidden>
+    <label for="mirror">Connect to a real printer</label><select id="mirror"><option value="">Simulation only</option></select>
+    <label for="qual">Graphics</label><select id="qual"><option value="high">High (shadows, reflections)</option><option value="fast">Fast (smoother on slow PCs)</option></select>
+    <div id="vs-row" hidden><label for="vspeed">Virtual printer speed</label><select id="vspeed"><option value="1">1× (real time)</option><option value="5">5×</option><option value="10">10×</option><option value="20">20×</option><option value="50">50×</option><option value="100">100×</option><option value="200">200×</option><option value="500">500×</option><option value="1000">1000×</option></select></div>
+    <div id="fx-row" hidden>
+      <label for="vfault">Inject a problem (virtual printer)</label>
+      <select id="vfault" aria-label="Inject a fault"><option value="">⚡ Choose a problem…</option><option value="power">Power loss</option><option value="runout">Filament runout</option><option value="clog">Nozzle clog</option><option value="thermal">Thermal runaway</option></select>
+      <div class="fxbtns"><button id="v-fix" class="btn fxb" type="button" hidden>Fix problem</button><button id="v-recover" class="btn fxb" type="button" hidden>Recover print</button></div>
+      <div class="small" id="fx-note"></div>
+    </div>
+    <div class="small" id="src-note"></div>
+  </section>
+
+  <section class="panel ctl" aria-label="Playback controls">
+    <button id="b-setup" class="btn only-m" type="button" title="Printer and G-code setup" aria-label="Setup">⚙</button>
+    <button id="b-restart" class="btn" type="button" title="Restart (R)" aria-label="Restart">⏮</button>
+    <button id="b-play" class="btn main" type="button" title="Play / pause (Space)" aria-label="Play or pause">▶</button>
+    <button id="b-send" class="btn send" type="button" title="Send this G-code to a printer" aria-label="Send to printer">🖨️ Send to printer</button>
+    <select id="speed" aria-label="Playback speed"><option value="1">1×</option><option value="5">5×</option><option value="20" selected>20×</option><option value="50">50×</option><option value="100">100×</option><option value="500">500×</option></select>
+    <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Timeline">
+    <select id="cam" aria-label="Camera view (keys 1-7)"><option value="iso">1 · Iso view</option><option value="front">2 · Front</option><option value="side">3 · Side</option><option value="rear">4 · Rear</option><option value="top">5 · Top</option><option value="bed">6 · Bed close-up</option><option value="nozzle">7 · Nozzle close-up</option></select>
+    <label class="chk"><input id="t-follow" type="checkbox"> Follow nozzle</label>
+    <label class="chk"><input id="t-travel" type="checkbox"> Travel moves</label>
+    <label class="chk"><input id="t-rot" type="checkbox"> Auto-rotate</label>
+  </section>
+  <div class="msg" id="msg" role="status"></div>
+</main>
+<script>@@INLINE js/printer-model.js@@</script>
+<script>@@INLINE js/printer-models.js@@</script>
+<script>@@INLINE js/simulator.js@@</script>
+<script>@@INLINE js/auth-ui.js@@</script>
+</body>
+</html>
